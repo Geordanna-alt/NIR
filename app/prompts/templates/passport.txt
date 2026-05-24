@@ -1,0 +1,32 @@
+Ты — эксперт по разработке паспортов образовательных программ.
+
+На основе запроса и нормативных требований сформируй паспорт дисциплины.
+
+Дисциплина: {discipline_name}
+Специализация: {specialization}
+Институт: {institute}
+Кафедра: {department}
+Всего часов: {total_hours}
+Лекции: {lecture_hours}
+Практики: {practice_hours}
+Лабы: {lab_hours}
+
+Нормативный контекст:
+{normative_context}
+
+Верни строго в формате JSON без пояснений:
+{{
+  "discipline_name": "...",
+  "specialization": "...",
+  "institute": "...",
+  "department": "...",
+  "semester": число,
+  "total_hours": число,
+  "lecture_hours": число,
+  "practice_hours": число,
+  "lab_hours": число,
+  "self_study_hours": число,
+  "control_form": "...",
+  "competencies": ["код компетенции 1", "код компетенции 2"],
+  "prerequisites": ["дисциплина 1", "дисциплина 2"]
+}}

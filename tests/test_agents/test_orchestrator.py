@@ -18,7 +18,7 @@ async def test_orchestrator_runs():
     ):
         for m in (m_norm, m_pass, m_rpd, m_meth, m_lect, m_prac, m_qa):
             instance = m.return_value
-            instance.generate = AsyncMock(return_value='{}')
+            instance.generate = AsyncMock(return_value="{}")
 
         with (
             patch("app.agents.normative.retrieve_context", return_value=""),
@@ -27,12 +27,14 @@ async def test_orchestrator_runs():
             patch("app.agents.practice.retrieve_context", return_value=""),
         ):
             orchestrator = GenerationOrchestrator()
-            result = await orchestrator.run({
-                "discipline_name": "Машинное обучение",
-                "specialization": "09.03.01",
-                "institute": "ИИТ",
-                "department": "ВТ",
-            })
+            result = await orchestrator.run(
+                {
+                    "discipline_name": "Машинное обучение",
+                    "specialization": "09.03.01",
+                    "institute": "ИИТ",
+                    "department": "ВТ",
+                }
+            )
 
     assert "rpd" in result
     assert "passport" in result

@@ -5,7 +5,7 @@ services:
       - "6333:6333"
       - "6334:6334"
     volumes:
-      - qdrant_storage:/qdrant/storage
+      - ./qdrant_storage:/qdrant/storage
 
   ollama:
     image: ollama/ollama:latest
@@ -13,7 +13,9 @@ services:
       - "11434:11434"
     volumes:
       - ollama_storage:/root/.ollama
-    entrypoint: ["ollama", "serve"]
+    entrypoint: ["/bin/sh", "-c"]
+    command: |
+      "ollama serve & sleep 3 && ollama pull qwen2.5 && wait"
 
   app:
     build: .
@@ -22,12 +24,25 @@ services:
     environment:
       - QDRANT_HOST=qdrant
       - OLLAMA_BASE_URL=http://ollama:11434
+      - LLM_PROVIDER=${LLM_PROVIDER:-ollama}
+      - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - OPENAI_BASE_URL=${OPENAI_BASE_URL:-}
       - LOG_LEVEL=INFO
     depends_on:
       - qdrant
       - ollama
     volumes:
       - ./data:/app/data
+
+  frontend:
+    build: .
+    ports:
+      - "8501:8501"
+    environment:
+      - API_URL=http://app:8000/api/v1
+    depends_on:
+      - app
+    command: ["streamlit", "run", "app/frontend.py", "--server.port=8501", "--server.address=0.0.0.0"]
 
 volumes:
   qdrant_storage:

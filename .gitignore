@@ -25,6 +25,4 @@ qdrant_storage/
 Thumbs.db
 
 # Project
-*.pptx
-*.docx
 output/

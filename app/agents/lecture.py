@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Any
 
 from app.agents.base import BaseAgent
+from app.agents.utils import NO_RAG_MESSAGE, extract_json
 from app.llm import LLMClient
 from app.rag.retrieval import retrieve_context
 
@@ -23,12 +24,16 @@ class LectureAgent(BaseAgent):
         rag_context = retrieve_context(f"Лекции {discipline}", top_k=5)
 
         prompt = _PROMPT.format(
+            discipline=discipline,
             rpd=json.dumps(rpd, ensure_ascii=False, indent=2),
-            rag_context=rag_context or "Нет данных",
+            rag_context=rag_context or NO_RAG_MESSAGE,
         )
         try:
             raw = await self.llm.generate(prompt)
-            result = json.loads(raw)
+            result = extract_json(raw)
+            if result is None:
+                logging.warning("LectureAgent: LLM returned non-JSON: %s", raw[:200])
+                result = {"topics": []}
         except Exception:
             logging.exception("LectureAgent LLM error")
             result = {"topics": []}

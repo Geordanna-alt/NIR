@@ -13,8 +13,13 @@ def mock_llm():
                         with patch("app.agents.practice.LLMClient") as mock_prac:
                             with patch("app.agents.qa.LLMClient") as mock_qa:
                                 for m in (
-                                    mock_norm, mock_pass, mock_rpd, mock_meth,
-                                    mock_lect, mock_prac, mock_qa,
+                                    mock_norm,
+                                    mock_pass,
+                                    mock_rpd,
+                                    mock_meth,
+                                    mock_lect,
+                                    mock_prac,
+                                    mock_qa,
                                 ):
                                     instance = m.return_value
                                     instance.generate = AsyncMock()
@@ -92,15 +97,15 @@ def filled_state():
             "recommendations": ["Рекомендация 1"],
         },
         "lecture": {
-            "topics": [
-                {"title": "Лекция 1", "duration_minutes": 90, "key_points": ["Точка 1"]}
-            ],
+            "topics": [{"title": "Лекция 1", "duration_minutes": 90, "key_points": ["Точка 1"]}],
         },
         "practice": {
             "labs": [
                 {
-                    "title": "Лаб 1", "objective": "Цель",
-                    "tasks": ["Задача 1"], "duration_minutes": 180,
+                    "title": "Лаб 1",
+                    "objective": "Цель",
+                    "tasks": ["Задача 1"],
+                    "duration_minutes": 180,
                 }
             ],
             "practice_tasks": ["Задание 1"],

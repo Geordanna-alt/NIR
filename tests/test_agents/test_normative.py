@@ -8,10 +8,12 @@ from app.agents.normative import NormativeAgent
 @pytest.mark.asyncio
 async def test_normative_agent_success(base_state):
     agent = NormativeAgent()
-    agent.llm.generate = AsyncMock(return_value=(
-        '{"constraints": ["ОПК-1"], "competency_rules": ["ПК-1"], "requirements": ["Знать"], '
-        '"recommended_hours": {"lecture": 32, "practice": 32, "self_study": 80}}'
-    ))
+    agent.llm.generate = AsyncMock(
+        return_value=(
+            '{"constraints": ["ОПК-1"], "competency_rules": ["ПК-1"], "requirements": ["Знать"], '
+            '"recommended_hours": {"lecture": 32, "practice": 32, "self_study": 80}}'
+        )
+    )
     with patch("app.agents.normative.retrieve_context", return_value=""):
         result = await agent.run(base_state)
 
@@ -28,5 +30,7 @@ async def test_normative_agent_llm_error(base_state):
         result = await agent.run(base_state)
 
     assert result["normative_context"] == {
-        "constraints": [], "competency_rules": [], "requirements": [],
+        "constraints": [],
+        "competency_rules": [],
+        "requirements": [],
     }

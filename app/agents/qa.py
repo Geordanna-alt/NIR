@@ -4,6 +4,7 @@ from pathlib import Path
 from typing import Any
 
 from app.agents.base import BaseAgent
+from app.agents.utils import extract_json
 from app.llm import LLMClient
 
 _PROMPT = Path("app/prompts/templates/qa.txt").read_text(encoding="utf-8")
@@ -30,7 +31,10 @@ class QAAgent(BaseAgent):
         )
         try:
             raw = await self.llm.generate(prompt)
-            result = json.loads(raw)
+            result = extract_json(raw)
+            if result is None:
+                logging.warning("QAAgent: LLM returned non-JSON: %s", raw[:200])
+                result = {"valid": True, "errors": [], "warnings": [], "recommendations": []}
         except Exception:
             logging.exception("QAAgent LLM error")
             result = {"valid": True, "errors": [], "warnings": [], "recommendations": []}

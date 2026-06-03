@@ -5,7 +5,6 @@ from fastapi import APIRouter, UploadFile
 
 from app.rag.embeddings import get_embedding_model
 from app.rag.pipeline import RAGPipeline
-from app.rag.loader import load_document
 
 router = APIRouter()
 
@@ -28,7 +27,7 @@ async def ingest_document(file: UploadFile) -> dict[str, str | int]:
     return {"status": "ok", "chunks": node_count}
 
 
-@router.post("/query")
+@router.get("/query")
 async def query_rag(query: str, top_k: int = 5) -> dict[str, list[dict]]:
     try:
         embed = get_embedding_model()

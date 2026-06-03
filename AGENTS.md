@@ -117,6 +117,9 @@ docker compose up -d qdrant ollama
 # Run development server
 uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
+# Run Streamlit frontend
+streamlit run app/frontend.py
+
 # Ingest documents into Qdrant
 python scripts/ingest_cli.py
 
@@ -164,10 +167,12 @@ mypy app/
 - All documents tagged with `source` and `doc_type` metadata
 
 ### LLM Configuration
-- Primary: Ollama with Qwen2.5
-- Fallback: Llama 3 via Ollama
-- Abstraction layer in `app/llm.py` to allow future provider swaps (OpenAI, etc.)
+- Provider system in `app/llm/` package with pluggable providers:
+  - `OllamaProvider` — local via Ollama API (primary default: Qwen2.5, fallback: Llama 3)
+  - `OpenAIProvider` — OpenAI-compatible API (works with OpenAI, YandexGPT, GigaChat, etc.)
+- Provider selection via `LLM_PROVIDER` env var (`ollama` or `openai`)
 - Temperature, top_p, and max_tokens configurable per agent via settings
+- Each provider records metrics (latency, tokens, success/failure) via `LLMMetrics`
 
 ### Embedding Model
 - `intfloat/multilingual-e5-small` (384 dimensions)

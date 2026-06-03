@@ -1,4 +1,5 @@
 """CLI entrypoint for document ingestion into Qdrant."""
+
 import argparse
 from pathlib import Path
 
